@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pendaftaran Pengguna — Modern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>📋 Form Pendaftaran</h1>
+      <p class="sub">Daftar pengguna dan kelola data dengan mudah.</p>
+    </header>
+
+    <main class="grid">
+      <section class="card form-card">
+        <h2>Daftarkan Pengguna</h2>
+
+        <form id="regForm" novalidate>
+          <div class="field">
+            <label for="fullName">Nama Lengkap</label>
+            <input id="fullName" type="text" autocomplete="name" />
+            <div class="error" id="errFullName" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" />
+            <div class="error" id="errEmail" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="new-password" />
+            <div class="error" id="errPassword" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Konfirmasi Password</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password" />
+            <div class="error" id="errConfirmPassword" aria-live="polite"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Daftar</button>
+            <div id="successMessage" class="success" role="status" aria-live="polite" style="display:none"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-header">
+          <div>
+            <h2>Daftar Pengguna</h2>
+            <p class="muted">Tampilkan semua user atau cari berdasarkan ID.</p>
+          </div>
+          <div class="search">
+            <input id="searchId" type="number" placeholder="Cari by ID" />
+            <button id="btnSearch" class="btn">Cari</button>
+            <button id="btnReset" class="btn neutral">Reset</button>
+          </div>
+        </div>
+
+        <table id="userTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Email</th>
+              <th style="text-align:center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite" role="status" style="display:none"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
